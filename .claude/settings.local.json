@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(start investor_landing.html)",
+      "Bash(git add:*)"
+    ],
+    "deny": []
+  }
+}

@@ -1,0 +1,1315 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Академия Знаний - Образование через игру</title>
+    <meta name="description" content="Революционная EdTech платформа, превращающая школьную программу в увлекательные игры. Инвестируйте в будущее образования.">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Академия Знаний - Следующий единорог в EdTech">
+    <meta property="og:description" content="94% детей улучшили оценки. Рынок $350 млрд. Инвестируйте сейчас.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=1200&h=630&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Академия Знаний - EdTech стартап">
+    <meta property="twitter:description" content="Революционная платформа образовательных игр">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #1a202c;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(248, 250, 252, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+        
+        .nav-links a {
+            color: #4a5568;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-links a:hover {
+            color: #10b981;
+        }
+        
+        .cta-nav {
+            background: linear-gradient(45deg, #10b981, #3b82f6);
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+        }
+        
+        .cta-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.3);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0;
+            margin: 0;
+            width: 100vw;
+            margin-left: calc(-50vw + 50%);
+        }
+        
+        .hero .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            width: 100%;
+        }
+        
+        .hero-content {
+            z-index: 2;
+            max-width: 100%;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(45deg, #1a202c, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            white-space: nowrap;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            justify-content: center;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(45deg, #10b981, #3b82f6);
+            color: #ffffff;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(16, 185, 129, 0.4);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: #3b82f6;
+            padding: 15px 30px;
+            border: 2px solid #3b82f6;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-secondary:hover {
+            background: #3b82f6;
+            color: #ffffff;
+        }
+        
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1.5rem;
+            justify-content: center;
+        }
+        
+        .stat {
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #10b981;
+            display: block;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        
+        /* Sections */
+        section {
+            padding: 60px 0;
+            position: relative;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #1a202c, #10b981);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.1rem;
+            color: #6b7280;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .problem-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 213, 224, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .problem-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .problem-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #10b981;
+        }
+        
+        .problem-text {
+            color: #4a5568;
+            line-height: 1.6;
+        }
+        
+        /* Solution Section */
+        .game-demo {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .demo-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 213, 224, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .demo-card:hover {
+            transform: scale(1.05);
+            background: rgba(16, 185, 129, 0.1);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
+        }
+        
+        .demo-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            color: #10b981;
+        }
+        
+        .demo-description {
+            color: #4a5568;
+            margin-bottom: 1.5rem;
+        }
+        
+        .demo-preview {
+            width: 100%;
+            height: 150px;
+            background: linear-gradient(45deg, #e2e8f0, #cbd5e0);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            color: #4a5568;
+        }
+        
+        /* Interactive Game */
+        .math-game {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 213, 224, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            margin: 1.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .game-question {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: #10b981;
+        }
+        
+        .game-answers {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .answer-btn {
+            background: rgba(59, 130, 246, 0.1);
+            border: 2px solid #3b82f6;
+            color: #3b82f6;
+            padding: 1rem;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .answer-btn:hover {
+            background: #3b82f6;
+            color: #ffffff;
+        }
+        
+        .answer-btn.correct {
+            background: #10b981;
+            color: #ffffff;
+            border-color: #10b981;
+        }
+        
+        .answer-btn.wrong {
+            background: #ef4444;
+            color: #ffffff;
+            border-color: #ef4444;
+        }
+        
+        /* Market Section */
+        .market-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .market-stat {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 213, 224, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .market-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, #10b981, #f59e0b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .market-label {
+            font-size: 1rem;
+            color: #6b7280;
+            margin-top: 0.5rem;
+        }
+        
+        /* Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 213, 224, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .team-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, #10b981, #3b82f6);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        
+        .team-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #1a202c;
+            margin-bottom: 0.5rem;
+        }
+        
+        .team-role {
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+        
+        .team-bio {
+            color: #4a5568;
+            font-size: 0.9rem;
+        }
+        
+        /* Investment Section */
+        .investment-packages {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+        
+        .investment-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(203, 213, 224, 0.5);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .investment-card:hover {
+            transform: scale(1.05);
+            background: rgba(16, 185, 129, 0.1);
+            box-shadow: 0 8px 25px rgba(16, 185, 129, 0.2);
+        }
+        
+        .investment-card.featured {
+            border: 2px solid #f59e0b;
+            transform: scale(1.05);
+        }
+        
+        .investment-title {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+        
+        .investment-amount {
+            font-size: 2.2rem;
+            font-weight: bold;
+            color: #1a202c;
+            margin-bottom: 1rem;
+        }
+        
+        .investment-features {
+            list-style: none;
+            margin-bottom: 2rem;
+        }
+        
+        .investment-features li {
+            color: #4a5568;
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .investment-features li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        
+        /* Footer */
+        footer {
+            background: rgba(248, 250, 252, 0.95);
+            border-top: 1px solid rgba(203, 213, 224, 0.5);
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        
+        .footer-section h3 {
+            color: #10b981;
+            margin-bottom: 1rem;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #4a5568;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+        
+        .footer-section a:hover {
+            color: #10b981;
+        }
+        
+        
+        /* Mobile Navigation */
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #4a5568;
+            cursor: pointer;
+        }
+        
+        .nav-links.mobile {
+            position: fixed;
+            top: 70px;
+            left: 0;
+            width: 100%;
+            background: rgba(248, 250, 252, 0.98);
+            backdrop-filter: blur(10px);
+            flex-direction: column;
+            padding: 2rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav-links.mobile.active {
+            transform: translateY(0);
+        }
+        
+        /* Tablet Responsive */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .problem-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+            
+            .game-demo {
+                grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            }
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .cta-nav {
+                display: none;
+            }
+            
+            .hero {
+                min-height: 60vh;
+                padding: 2rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+                white-space: normal;
+                line-height: 1.3;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.8rem;
+            }
+            
+            .btn-primary, .btn-secondary {
+                padding: 12px 24px;
+                font-size: 1rem;
+                width: 100%;
+                max-width: 280px;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                gap: 1rem;
+                text-align: center;
+                margin-top: 1.5rem;
+            }
+            
+            .stat {
+                background: rgba(255, 255, 255, 0.8);
+                padding: 1rem;
+                border-radius: 15px;
+                border: 1px solid rgba(203, 213, 224, 0.5);
+            }
+            
+            .stat-number {
+                font-size: 1.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.6rem;
+                margin-bottom: 1.5rem;
+            }
+            
+            .section-subtitle {
+                font-size: 1rem;
+                margin-bottom: 2rem;
+            }
+            
+            .problem-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .problem-card {
+                padding: 1.2rem;
+            }
+            
+            .problem-icon {
+                font-size: 2.5rem;
+            }
+            
+            .problem-title {
+                font-size: 1.2rem;
+            }
+            
+            .game-demo {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .demo-card {
+                padding: 1.2rem;
+            }
+            
+            .demo-preview {
+                height: 120px;
+                font-size: 1rem;
+            }
+            
+            .math-game {
+                padding: 1.2rem;
+            }
+            
+            .game-question {
+                font-size: 1.5rem;
+            }
+            
+            .answer-btn {
+                padding: 0.8rem;
+                font-size: 1rem;
+            }
+            
+            .market-stats {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .market-stat {
+                padding: 1.2rem;
+            }
+            
+            .market-number {
+                font-size: 2rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+            
+            .team-card {
+                padding: 1.2rem;
+            }
+            
+            .team-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+            }
+            
+            .team-name {
+                font-size: 1.1rem;
+            }
+            
+            .team-bio {
+                font-size: 0.85rem;
+            }
+            
+            .investment-packages {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .investment-card {
+                padding: 1.2rem;
+            }
+            
+            .investment-amount {
+                font-size: 1.8rem;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                text-align: left;
+            }
+        }
+        
+        /* Small Mobile */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .hero {
+                min-height: 50vh;
+                padding: 1.5rem 0;
+            }
+            
+            .hero h1 {
+                font-size: 1.5rem;
+            }
+            
+            .hero p {
+                font-size: 0.95rem;
+            }
+            
+            .btn-primary, .btn-secondary {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+            
+            .section-title {
+                font-size: 1.4rem;
+            }
+            
+            .market-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-container {
+                padding: 0.8rem 10px;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* Scroll animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .live-counter {
+            background: linear-gradient(45deg, #10b981, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">🎓 Академия Знаний</div>
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#problem">Проблема</a></li>
+                <li><a href="#solution">Решение</a></li>
+                <li><a href="#market">Рынок</a></li>
+                <li><a href="#team">Команда</a></li>
+                <li><a href="#investment">Инвестиции</a></li>
+            </ul>
+            <a href="#investment" class="cta-nav">Инвестировать</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Образование через игру. Будущее уже здесь.</h1>
+                <p>Революционная платформа, которая превращает школьную программу в увлекательные игры, знакомые каждому ребенку</p>
+                
+                <div class="hero-buttons">
+                    <a href="#investment" class="btn-primary">💰 Инвестировать сейчас</a>
+                    <a href="#solution" class="btn-secondary">🎮 Смотреть демо</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number live-counter" id="users-counter">3,847</span>
+                        <span class="stat-label">детей уже играют</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number live-counter">94%</span>
+                        <span class="stat-label">улучшили оценки</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number live-counter">$350B</span>
+                        <span class="stat-label">размер рынка</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- Problem Section -->
+    <section id="problem" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">📊 Проблема, которую мы решаем</h2>
+            <p class="section-subtitle">Традиционное образование теряет детей. Мы возвращаем их интерес к учебе через игры.</p>
+            
+            <div class="problem-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">😴</div>
+                    <h3 class="problem-title">68% детей</h3>
+                    <p class="problem-text">находят школу скучной и неинтересной</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">📱</div>
+                    <h3 class="problem-title">4+ часа в день</h3>
+                    <p class="problem-text">дети проводят в играх вместо учебы</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">💸</div>
+                    <h3 class="problem-title">$2000+</h3>
+                    <p class="problem-text">тратят родители на репетиторов ежегодно</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section id="solution" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">🎮 Наше решение</h2>
+            <p class="section-subtitle">Превращаем популярные игры в мощные образовательные инструменты</p>
+            
+            <div class="game-demo">
+                <div class="demo-card" onclick="showMathGame()">
+                    <h3 class="demo-title">📐 EduCraft</h3>
+                    <p class="demo-description">Minecraft для изучения математики, физики и географии</p>
+                    <div class="demo-preview">🏗️ Строй и учись!</div>
+                    <button class="btn-secondary">Попробовать</button>
+                </div>
+                
+                <div class="demo-card" onclick="showChemistryGame()">
+                    <h3 class="demo-title">⚗️ Chemistry Crush</h3>
+                    <p class="demo-description">Match-3 игра для изучения химии и биологии</p>
+                    <div class="demo-preview">🧪 Создавай молекулы!</div>
+                    <button class="btn-secondary">Попробовать</button>
+                </div>
+                
+                <div class="demo-card" onclick="showRunnerGame()">
+                    <h3 class="demo-title">🏃‍♂️ Knowledge Runner</h3>
+                    <p class="demo-description">Бесконечный раннер с образовательными задачами</p>
+                    <div class="demo-preview">🏃‍♂️ Беги и решай!</div>
+                    <button class="btn-secondary">Попробовать</button>
+                </div>
+            </div>
+            
+            <!-- Interactive Math Game -->
+            <div class="math-game" id="math-game" style="display: none;">
+                <h3>🧮 Математическая задача</h3>
+                <div class="game-question" id="question">Сколько будет 15 × 7?</div>
+                <div class="game-answers">
+                    <button class="answer-btn" onclick="checkAnswer(this, false)">95</button>
+                    <button class="answer-btn" onclick="checkAnswer(this, true)">105</button>
+                    <button class="answer-btn" onclick="checkAnswer(this, false)">115</button>
+                    <button class="answer-btn" onclick="checkAnswer(this, false)">125</button>
+                </div>
+                <div id="game-result"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Market Section -->
+    <section id="market" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">📈 Рыночная возможность</h2>
+            <p class="section-subtitle">EdTech - один из самых быстрорастущих рынков в мире</p>
+            
+            <div class="market-stats">
+                <div class="market-stat">
+                    <div class="market-number">$350B</div>
+                    <div class="market-label">Размер рынка к 2025</div>
+                </div>
+                <div class="market-stat">
+                    <div class="market-number">1.5B</div>
+                    <div class="market-label">Детей школьного возраста</div>
+                </div>
+                <div class="market-stat">
+                    <div class="market-number">18%</div>
+                    <div class="market-label">Годовой рост рынка</div>
+                </div>
+                <div class="market-stat">
+                    <div class="market-number">$500</div>
+                    <div class="market-label">Средний чек на ребенка</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section id="team" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">👥 Команда мечты</h2>
+            <p class="section-subtitle">Опыт в EdTech, Gaming и AI из ведущих компаний мира</p>
+            
+            <div class="team-grid">
+                <div class="team-card">
+                    <div class="team-avatar">👨‍💻</div>
+                    <h3 class="team-name">Роман Ильин</h3>
+                    <p class="team-role">CEO & Co-founder</p>
+                    <p class="team-bio">Ex-Яндекс, 8 лет в EdTech. Создал 3 успешных образовательных проекта</p>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👩‍🎨</div>
+                    <h3 class="team-name">Илья Акимов</h3>
+                    <p class="team-role">CTO & Co-founder</p>
+                    <p class="team-bio">Ex-VK Games, специалист по игровым движкам и AI</p>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👨‍🏫</div>
+                    <h3 class="team-name">Ирина Селюкова</h3>
+                    <p class="team-role">Head of Education</p>
+                    <p class="team-bio">Кандидат педагогических наук, автор федеральных программ</p>
+                </div>
+                
+                <div class="team-card">
+                    <div class="team-avatar">👩‍💼</div>
+                    <h3 class="team-name">Елизавета Глянцева</h3>
+                    <p class="team-role">Head of Marketing</p>
+                    <p class="team-bio">Ex-EPAM, вывела на рынок 5 B2C продуктов</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Investment Section -->
+    <section id="investment" class="fade-in">
+        <div class="container">
+            <h2 class="section-title">💰 Инвестиционная возможность</h2>
+            <p class="section-subtitle">Станьте частью революции в образовании</p>
+            
+            
+            <div class="investment-packages">
+                <div class="investment-card">
+                    <h3 class="investment-title">Стартер</h3>
+                    <div class="investment-amount">$10K</div>
+                    <ul class="investment-features">
+                        <li>0.1% equity</li>
+                        <li>Quarterly reports</li>
+                        <li>Product updates</li>
+                        <li>Community access</li>
+                    </ul>
+                    <button class="btn-primary">Инвестировать</button>
+                </div>
+                
+                <div class="investment-card featured">
+                    <h3 class="investment-title">Партнер</h3>
+                    <div class="investment-amount">$100K</div>
+                    <ul class="investment-features">
+                        <li>1% equity</li>
+                        <li>Monthly meetings</li>
+                        <li>Strategic input</li>
+                        <li>Beta access</li>
+                        <li>Marketing collaboration</li>
+                    </ul>
+                    <button class="btn-primary">Инвестировать</button>
+                </div>
+                
+                <div class="investment-card">
+                    <h3 class="investment-title">Лидер</h3>
+                    <div class="investment-amount">$1M+</div>
+                    <ul class="investment-features">
+                        <li>5%+ equity</li>
+                        <li>Board seat</li>
+                        <li>Direct influence</li>
+                        <li>Co-development</li>
+                        <li>Global expansion</li>
+                        <li>White-label rights</li>
+                    </ul>
+                    <button class="btn-primary">Связаться</button>
+                </div>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Контакты</h3>
+                    <p>📧 invest@academy-knowledge.com</p>
+                    <p>📱 +7 (495) 123-45-67</p>
+                    <p>🏢 Москва, Сколково</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Документы</h3>
+                    <p><a href="#" onclick="downloadPitchDeck()">📄 Pitch Deck</a></p>
+                    <p><a href="#">📊 Financial Model</a></p>
+                    <p><a href="#">⚖️ Legal Documents</a></p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Следите за нами</h3>
+                    <p><a href="#">LinkedIn</a></p>
+                    <p><a href="#">Telegram</a></p>
+                    <p><a href="#">YouTube</a></p>
+                </div>
+            </div>
+            
+            <p style="color: #6b7280;">&copy; 2025 Академия Знаний. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Live counter animation
+        function animateCounter(element, target) {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    current = target;
+                    clearInterval(timer);
+                }
+                element.textContent = Math.floor(current).toLocaleString();
+            }, 20);
+        }
+
+        // Update live counters
+        setInterval(() => {
+            const counter = document.getElementById('users-counter');
+            const currentValue = parseInt(counter.textContent.replace(/,/g, ''));
+            counter.textContent = (currentValue + Math.floor(Math.random() * 5)).toLocaleString();
+        }, 5000);
+
+        // Math game functionality
+        let currentQuestion = { question: "15 × 7", answer: 105 };
+        let gameActive = false;
+
+        function showMathGame() {
+            document.getElementById('math-game').style.display = 'block';
+            document.getElementById('math-game').scrollIntoView({ behavior: 'smooth' });
+            gameActive = true;
+        }
+
+        function showChemistryGame() {
+            alert('🧪 Chemistry Crush демо скоро будет доступно! Попробуйте математическую игру выше.');
+        }
+
+        function showRunnerGame() {
+            alert('🏃‍♂️ Knowledge Runner демо скоро будет доступно! Попробуйте математическую игру выше.');
+        }
+
+        function checkAnswer(button, isCorrect) {
+            if (!gameActive) return;
+            
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach(btn => btn.disabled = true);
+            
+            if (isCorrect) {
+                button.classList.add('correct');
+                document.getElementById('game-result').innerHTML = 
+                    '<div style="color: #00ff88; font-size: 1.2rem; margin-top: 1rem;">🎉 Правильно! +100 очков</div>';
+                
+                setTimeout(() => {
+                    generateNewQuestion();
+                }, 2000);
+            } else {
+                button.classList.add('wrong');
+                document.getElementById('game-result').innerHTML = 
+                    '<div style="color: #ff6b6b; font-size: 1.2rem; margin-top: 1rem;">❌ Неправильно. Попробуйте еще раз!</div>';
+                
+                setTimeout(() => {
+                    buttons.forEach(btn => {
+                        btn.disabled = false;
+                        btn.classList.remove('wrong');
+                    });
+                    document.getElementById('game-result').innerHTML = '';
+                }, 2000);
+            }
+        }
+
+        function generateNewQuestion() {
+            const questions = [
+                { q: "23 × 4", a: 92, options: [92, 82, 102, 112] },
+                { q: "156 ÷ 12", a: 13, options: [13, 12, 14, 15] },
+                { q: "45 + 67", a: 112, options: [112, 102, 122, 132] },
+                { q: "√144", a: 12, options: [12, 10, 14, 16] }
+            ];
+            
+            const newQ = questions[Math.floor(Math.random() * questions.length)];
+            document.getElementById('question').textContent = `Сколько будет ${newQ.q}?`;
+            
+            const buttons = document.querySelectorAll('.answer-btn');
+            buttons.forEach((btn, index) => {
+                btn.textContent = newQ.options[index];
+                btn.disabled = false;
+                btn.classList.remove('correct', 'wrong');
+                btn.onclick = () => checkAnswer(btn, newQ.options[index] === newQ.a);
+            });
+            
+            document.getElementById('game-result').innerHTML = '';
+        }
+
+
+
+        // Download pitch deck
+        function downloadPitchDeck() {
+            alert('📧 Pitch Deck будет отправлен на ваш email после заполнения формы инвестора');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Page loaded
+        });
+
+
+        // Navigation background on scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 100) {
+                nav.style.background = 'rgba(248, 250, 252, 0.98)';
+            } else {
+                nav.style.background = 'rgba(248, 250, 252, 0.95)';
+            }
+        });
+
+        // Add investment tracking
+        function trackInvestment(amount) {
+            // Analytics tracking would go here
+            console.log(`Investment interest: $${amount}`);
+            
+            // Show contact form
+            alert(`Спасибо за интерес к инвестированию $${amount}! Наш менеджер свяжется с вами в течение 24 часов.`);
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('mobile');
+            navLinks.classList.toggle('active');
+        }
+        
+        // Close mobile menu when clicking on links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                const navLinks = document.getElementById('nav-links');
+                navLinks.classList.remove('mobile', 'active');
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', (e) => {
+            const navLinks = document.getElementById('nav-links');
+            const toggleBtn = document.querySelector('.mobile-menu-toggle');
+            
+            if (!navLinks.contains(e.target) && !toggleBtn.contains(e.target)) {
+                navLinks.classList.remove('mobile', 'active');
+            }
+        });
+        
+        // Touch events for better mobile interaction
+        if ('ontouchstart' in window) {
+            document.addEventListener('touchstart', function() {}, {passive: true});
+        }
+        
+        // Add click handlers for investment buttons
+        document.querySelectorAll('.investment-card .btn-primary').forEach((btn, index) => {
+            const amounts = [10000, 100000, 1000000];
+            btn.addEventListener('click', () => trackInvestment(amounts[index]));
+        });
+    </script>
+</body>
+</html>
