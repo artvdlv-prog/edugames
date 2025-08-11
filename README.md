@@ -67,7 +67,7 @@ git clone https://github.com/artvdlv-prog/edugames.git
 
 2. Откройте файл в браузере:
 ```bash
-open investor_landing.html
+open index.html
 ```
 
 ## 📞 Контакты
